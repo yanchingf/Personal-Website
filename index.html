@@ -37,8 +37,6 @@
     body {
       min-height: 100dvh;
       margin: 0;
-      padding: 2rem;
-      overflow: hidden;
 
       display: flex;
       flex-direction: column;
@@ -52,14 +50,25 @@
 
     nav {
       position: fixed;
-      top: 2rem;
-      right: 2rem;
+      top: 1.5rem;
+      right: 1.5rem;
 
       display: flex;
       align-items: center;
-      gap: 1.5rem;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      max-width: calc(100% - 3rem);
       z-index: 10;
     }
+
+    @media (max-width: 500px) {
+    nav {
+      gap: 1rem;
+      top: 1rem;
+      right: 1rem;
+    }
+}
 
     nav a,
     nav button {
@@ -111,48 +120,36 @@
       border-radius: 12px;
     }
 
-
-    .content {
-      min-height: 0;
-      align-self: end;
-      padding-bottom: 2rem;
-      overflow: visible;
-    }
-
     h1 {
-      margin: 0;
-
-      font-size: 3.5rem;
-      font-weight: 500;
-      line-height: 1;
+    margin: 0;
+    font-size: 3.5rem;
+    font-weight: 500;
+    line-height: 1;
     }
 
     p {
-      margin-top: .75rem;
-
       font-size: 1.4rem;
     }
 
     @media (max-width: 900px) {
       body {
         overflow: auto;
+        padding-top: 5.5rem;
       }
 
       main {
         grid-template-columns: 1fr;
         height: auto;
+        gap: 2rem;
       }
 
-      .image {
-        height: 50vh;
-      }
-
-      .content {
-        margin-top: 2rem;
+      .name-block {
+        margin-top: 0;
+        margin-bottom: 0;
       }
 
       .sidebar {
-        margin-top: 1rem;
+        margin-top: 0;
       }
     }
 
@@ -183,35 +180,15 @@
 
   <main>
 
-  <div class="content">
-      <div class="name-block">
+  <div class="name-block">
+    <div class="name-row">
       <h1>sophie fong</h1>
-      <p>comp eng @ northwestern '28</p>
-      <p style="font-size:100%;">thanks for stopping by! i'm currently doing research at the <br> <a href="https://sites.northwestern.edu/kovacslab/">kovacs lab</a>. other than that,
-         i'm fascinated by software, art, and <a href="https://www.goodreads.com/user/show/171563637-sophie">books</a>.</p>
-      
-      <pre class="horse" style="font-size:130%;"> 
-⠀⠀⠀⠀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⢱⠐⠄⠙⠽⡲⣤⡀⠀⠀⠀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⡾⠃⠀⠀⢀⠈⠻⣿⣿⣶⡶⢃⣧⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⡼⣧⣀⣠⡴⠀⢂⠀⠙⣿⣿⣿⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⢸⣅⣩⠟⠁⢰⠀⠸⡄⠀⠐⢻⣿⣿⡿⠂⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠈⠙⠁⠀⠀⢀⠀⠀⡇⠀⠀⠄⠻⠿⢷⣋⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⣸⠀⢠⠇⢀⡜⠀⠀⠐⡄⠀⠀⠈⠈⠐⢤⡀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⢠⡏⠀⢈⡴⠋⠀⠀⠀⠀⡗⠀⠀⠀⠀⠀⠀⢻⣿⣶⣦⣄⠀
-⠀⠀⠀⠀⠀⡾⠀⡄⡎⠀⠀⠀⠀⠀⡰⠃⠀⠀⠀⠀⡠⠀⢀⡇⠙⣿⣿⡷
-⠀⠀⠀⠀⡠⠣⠀⠇⡄⠀⠀⠀⢠⠔⠁⠀⠀⠀⣠⠞⠀⢀⡜⣠⣾⢿⠟⠀
-⠀⠀⢀⡴⠁⣀⠤⠊⠘⡆⠀⣠⠣⢤⠤⠴⢲⠋⠙⠀⣰⠋⠘⡝⠁⠘⠄⠀
-⠀⣰⡿⠖⠉⠀⠀⢀⠊⡀⠚⠁⠀⠈⠀⡰⠁⠀⡆⡜⠁⠀⠀⠁⠀⠀⠀⠀
-⢀⡿⠁⠀⠀⠀⢰⣿⠏⠀⠀⠀⠀⡀⢰⠁⢀⣼⡞⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⣾⡇⠀⠀⠀⠀⠀⢻⣧⣶⡄⠀⠀⣇⠎⣠⡾⠛⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⣿⣷⠀⠀⠀⠀⠀⠀⠉⠉⠁⠀⣼⢏⣴⠟⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠙⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⣼⣿⣾⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣾⠏⠀⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-      </pre>
-      </div>
-      
+      <img src="images/mii.png" class="mii-img">
     </div>
+    <p>comp eng @ northwestern '28</p>
+    <p style="font-size:100%;">thanks for stopping by! i'm currently doing research at the <br> <a href="https://sites.northwestern.edu/kovacslab/">kovacs lab</a>. other than that,
+    i'm fascinated by software, art, and <a href="https://www.goodreads.com/user/show/171563637-sophie">books</a>.</p>
+  </div>
 
     <aside class="sidebar">
 
@@ -223,24 +200,16 @@
         </a>
       </div>
 
-      <div class="widget widget-now-playing" id="now-playing">
-        <div class="np-icon">
-          <i data-lucide="music"></i>
-        </div>
-        <div class="np-info">
-          <div class="np-track" id="np-track">Track name</div>
-          <div class="np-artist" id="np-artist">Artist name</div>
-          <div class="np-status">
-            <span class="np-dot"></span>
-            <span id="np-status-text">Listening</span>
-          </div>
-        </div>
+      <div class="widget widget-quote" id="quote-widget">
+        <p class="widget-label">quote of the month</p>
+        <p class="quote-text" id="quote-text">"You don't know until you know"</p>
+        <p class="quote-source" id="quote-source">MM</p>
       </div>
 
       <div class="widget widget-images">
-        <div class="img-placeholder"><i data-lucide="image"></i></div>
-        <div class="img-placeholder"><i data-lucide="image"></i></div>
-        <div class="img-placeholder"><i data-lucide="image"></i></div>
+        <div class="img"><img src="images/dog.jpeg"/></div>
+        <div class="img"><img src="images/flowers.jpeg"/></i></div>
+        <div class="img"><img src="images/rizz.jpeg"/></i></div>
       </div>
 
     </aside>

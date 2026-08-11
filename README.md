@@ -3,6 +3,8 @@
 Personal chudsite
 
 ## To-do:
-- Add css for hyperlinks
-- Fix widget backgrounds
-- Fix scrollability on mobile
+- Add quote of the month
+- Add buffer for icons
+
+# Resources
+https://mii.nxw.pw/

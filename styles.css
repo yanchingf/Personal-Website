@@ -28,12 +28,13 @@ main {
 }
 
 @media (min-width: 901px) {
-  html, body {
+  main {
     overflow: hidden;
   }
 }
 
 @media (max-width: 900px) {
+
   html, body {
     height: auto;
     overflow-y: auto;
@@ -41,35 +42,61 @@ main {
 
   body {
     overflow: visible;
+    padding-top: 5.5rem;
   }
 
   main {
     grid-template-columns: 1fr;
     height: auto;
     overflow: visible;
+    gap: 0;
   }
 
-  .content {
-    margin-top: 2rem;
+  nav {
+    top: 1.25rem;
+    right: 1.25rem;
+    padding-bottom: 5.5rem;
+  }
+
+  .name-block {
+    margin-top: 0;
+    margin-bottom: 2.5rem;
+  }
+
+  .name-row {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .mii-img {
+    position: static;
+    width: 55px;
+    height: auto;
+    flex-shrink: 0;
+    margin-left: .5rem;
+    order: 2;
   }
 
   .sidebar {
-    margin-top: 1rem;
+    align-self: auto;
+    margin-top: 0;
   }
-}
 
-.image {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
+  .name-block::before {
+    content: "";
+    display: block;
+    height: 9rem;
+  }
 
-.image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 12px;
+  .name-block::after {
+    content: "";
+    display: block;
+    height: 12rem;
+  }
+
 }
 
 .content {
@@ -86,29 +113,36 @@ main {
 .name-block {
   position: relative;
   width: max-content;
+  align-self: end;
+  padding-bottom: 2rem;
+  max-height: 100%;
+  overflow: visible;
+
   display: flex;
   flex-direction: column;
-  gap: .5rem;
+  gap: 0;
 }
 
-.horse {
-  position: absolute;
-  left: 15rem;
-  bottom: -2rem;
-  max-width: 100%;
-  overflow: hidden; 
+.name-block p {
   margin: 0;
-  font-family: monospace;
-  font-size: 0.45rem;
-  line-height: 1;
-  white-space: pre;
-  opacity: 0.45;
-  z-index: -1;
+  margin-top: 1.00rem;
 }
 
-main {
+.name-row {
   position: relative;
-  overflow: hidden; 
+  display: flex;
+  align-items: center;
+  margin: 0;
+  line-height: 1;
+}
+
+.mii-img {
+  position: absolute;
+  left: calc(100% + -18.5rem);
+  top: 50%;
+  transform: translateY(-70%);
+  width: 350px;
+  height: auto;
 }
 
 .sidebar {
@@ -120,10 +154,18 @@ main {
   gap: 1.25rem;
 }
 
+:root {
+  --widget-bg: rgba(40, 37, 34, 0.03);
+}
+
+[data-theme="dark"] {
+  --widget-bg: rgba(233, 230, 229, 0.05);
+}
+
 .widget {
   border: 1px solid var(--line);
-  border-radius: 12px;
   padding: 1.1rem;
+  background: var(--widget-bg);
 }
 
 .widget-label {
@@ -133,7 +175,6 @@ main {
   color: var(--muted);
   margin: 0 0 .6rem 0;
 }
-
 
 .widget-post {
   text-decoration: none;
@@ -157,65 +198,22 @@ main {
   opacity: .65;
 }
 
-.widget-now-playing {
+.widget-quote {
   display: flex;
-  align-items: center;
-  gap: .75rem;
+  flex-direction: column;
 }
 
-.np-icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 6px;
-  background: var(--line);
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
+.quote-text {
+  font-size: .95rem;
+  line-height: 1.5;
+  font-style: italic;
+  margin: 0;
 }
 
-.np-icon svg {
-  width: 18px;
-  height: 18px;
-  stroke-width: 1.5;
-}
-
-.np-info {
-  min-width: 0;
-}
-
-.np-track {
-  font-size: .9rem;
-  font-weight: 500;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.np-artist {
+.quote-source {
   font-size: .8rem;
   color: var(--muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.np-status {
-  font-size: .7rem;
-  color: var(--muted);
-  display: flex;
-  align-items: center;
-  gap: .35rem;
-  margin-top: .15rem;
-}
-
-.np-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #4ade80;
-  flex-shrink: 0;
+  margin: .5rem 0 0 0;
 }
 
 .widget-images {
@@ -223,20 +221,30 @@ main {
   gap: .6rem;
 }
 
-.img-placeholder {
+.img {
   flex: 1;
   aspect-ratio: 1 / 1;
-  border-radius: 8px;
+  /* border-radius: 8px; */
   background: var(--line);
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  overflow: hidden;
 }
 
-.img-placeholder svg {
-  width: 20px;
-  height: 20px;
-  stroke-width: 1.5;
-  color: var(--muted);
+.img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-decoration: underline dotted;
+  text-underline-offset: .15em;
+  transition: text-decoration-color .2s, opacity .2s;
+}
+
+a:hover {
+  text-decoration-color: var(--text);
 }
